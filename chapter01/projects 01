@@ -1,0 +1,171 @@
+# P-1.29
+#first_try:
+useing built_in liberary !
+
+from itertools import permutations
+count = 0
+s_list = input("inter characters : \n").split()
+
+per_list = permutations(s_list)
+                                                             
+print("All possibles :")
+for p in per_list :
+    count += 1
+    print(f"{count}-{"".join(p)}")
+
+#========================================
+
+
+def my_permutations(user_in) :
+    if len(user_in) == 1 :
+        return [user_in]
+
+    resultt = []
+    for i in range(len(user_in )):
+        current_n = user_in[i]
+        remaining_n = user_in[:i] + user_in[i+1 :]
+
+        for c in my_permutations(remaining_n) :
+          resultt.append([current_n] + c)                          
+
+    return resultt
+
+user_in = input("Please enter numbers : \n").split()
+final = my_permutations(user_in)
+print(f"All possible permutations are {len(final) :}")
+for r in final :
+    print(r)
+     print("".join(r))
+
+#-----------------------------------------------------------
+
+
+# P-1.30 :
+def counting (user_num) :
+    times = 0
+    while user_num > 2 :
+     
+      user_num = user_num // 2 
+      times += 1
+      #if user_num < 2 :          # it's not neccessary !
+          #break                 # it's not neccessary !
+    return times
+
+
+user_num =int(input("Enter number : "))
+out = counting(user_num)
+print(f"You can divide number {user_num} on 2  => {out} times !")
+
+#-----------------------------------------------------------
+
+# P-1.31 
+def bill (user) :
+    papers = 0 
+    paper_type = [200 , 100 , 50 , 20 , 10 ,5, 1]
+
+
+    for b in paper_type :
+        if user >= b :
+            num_of_bill = user // b               # To know how many times its exsiting in amount 
+            papers += num_of_bill
+            user = user % b
+    
+    return papers
+               
+user = int(input ("Enter your bill : "))
+proccess = bill(user)
+print (f"Your bill need {proccess} of paper money !")
+
+#-----------------------------------------------------------
+
+# P-32
+#pass
+
+#-----------------------------------------------------------
+
+# P-33
+def calculatory_3 () :
+    result = 0 
+
+     while True :
+         user_inputs = input ("Enter sum(2+2) ,'clear' to reset , or 'exit' : \n")
+
+        if user_inputs == 'exit' :
+             break
+        
+         if user_inputs == 'clear' :
+             result = 0
+             print("cleared!")
+             continue
+
+         try :
+             result = eval(user_inputs)
+             print(f"The result is : {result}")
+
+         except Exception :
+             print("ERROR : Please enter a valid inputs !")
+
+     print("Thanks for visiting our website !")
+
+ calculatory_3()
+
+#-----------------------------------------------------------
+
+
+# P-1.34 
+ import random
+ def punshment () :
+     sentence = input("enter the sentence : \n")
+     for i in range (1,101) :
+         if random.random() < 0.5 :
+             print(f"{i} : I will nr spam my f")
+
+        else :
+             print (f"{i} : {sentence}")
+
+punshment()
+
+#-----------------------------------------------------------
+
+#P1.35
+import random
+def paradox () :
+    for n in  range(5,101,5) :
+        matches = 0
+        trials = 100
+        
+        for i in range(trials) :
+            birthdays = [random.randint(1,365) for i in range(n)]
+    
+
+            if len(birthdays) != len(set(birthdays)) :
+                matches += 1
+
+        probability = (matches / trials) * 100
+        print(f"for {n} people , probability of shared birthday is : {probability}%")
+
+paradox()
+
+#-----------------------------------------------------------
+
+# P-1.36 :
+
+# def words () :
+   word_list = {}
+   text = input ("Please enter your list :")
+   words = text.split()
+    
+     for word in words :
+        word = word.lower()
+
+         if word in word_list :
+            word_list[word] += 1
+
+         else :
+            word_list[word] = 1
+
+     for word , count in word_list.items() :
+        print(f"{word} :{count}")
+ words()
+
+ # ------------------------------------------DONE-----------------------------------------
